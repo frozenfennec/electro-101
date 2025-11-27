@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocole : Backend Software au Backend Hardware</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: Warm Neutral & Technical. Background: Stone-50. Accents: Amber (Warning/High Voltage), Indigo (Logic/Structure), Slate (Text). -->
+    <!-- Application Structure Plan: 
+         1. Dashboard Header: Contextualizes the mission (Dev -> Hardware).
+         2. "Production Environment" (Security): Critical grid layout for safety concepts. Goal: Immediate risk awareness.
+         3. "The Tech Stack" (Budget & Tools): Interactive Doughnut Chart. Goal: Visualize the $500 budget allocation. Clicking chart segments reveals specific tool recommendations.
+         4. "Release Cycle" (Roadmap): Tabbed interface for Phases 1-4. Goal: Linear progression tracking without overwhelming the user.
+         5. "Documentation & Logs" (Resources): Card grid for external links and Notion structure.
+         
+         Why this structure? It mimics a developer's workflow (Env setup -> Stack selection -> Sprint planning -> Docs), making the transition to hardware intuitive.
+    -->
+    
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfaf8; /* Warm neutral background */
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Chart Container Styling Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; 
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .tab-active {
+            border-bottom: 2px solid #4f46e5; /* Indigo-600 */
+            color: #4f46e5;
+            background-color: #eef2ff;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Navbar / Header -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">⚡</span>
+                <h1 class="text-lg font-bold tracking-tight text-slate-900">Backend<span class="text-amber-600">Hardware</span> Protocol</h1>
+            </div>
+            <div class="hidden md:flex gap-4 text-sm font-mono text-slate-500">
+                <span>Budget: $500</span>
+                <span>|</span>
+                <span>XP: 10 Ans (Soft)</span>
+                <span>|</span>
+                <span>Sprint: 1-4h/sem</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- Intro Section -->
+        <section>
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-stone-200">
+                <h2 class="text-2xl font-bold mb-4">Initialisation du Projet</h2>
+                <p class="text-slate-600 mb-4 leading-relaxed">
+                    Bienvenue dans votre transition du code vers le circuit. Ce tableau de bord interactif est conçu pour un développeur Backend expérimenté. 
+                    Ici, nous traduisons les concepts abstraits du PHP/Laravel en réalités physiques : le multimètre devient votre debugger, 
+                    les condensateurs votre cache, et la fumée magique... l'erreur 500 fatale.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-stone-50 p-4 rounded-lg border border-stone-100">
+                        <div class="text-xs font-mono text-slate-500 uppercase">Objectif Principal</div>
+                        <div class="font-semibold text-slate-800">Réparation & Création</div>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-lg border border-stone-100">
+                        <div class="text-xs font-mono text-slate-500 uppercase">Outil Critique</div>
+                        <div class="font-semibold text-slate-800">Logique Systémique</div>
+                    </div>
+                    <div class="bg-stone-50 p-4 rounded-lg border border-stone-100">
+                        <div class="text-xs font-mono text-slate-500 uppercase">Prochaine Action</div>
+                        <div class="font-semibold text-indigo-600 cursor-pointer hover:underline" onclick="scrollToSection('tech-stack')">Commander le Matériel</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization & Content Choices:
+             Section: Production Environment (Security).
+             Goal: Prevent injury/damage.
+             Viz: Grid of Warning Cards with interactive toggle details.
+             Justification: Safety info needs to be segmented and distinct. 'Click to reveal' ensures user actively acknowledges the risk.
+        -->
+        <section id="security-env">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">🛑</span>
+                <h2 class="text-xl font-bold text-slate-900">Environnement de Production (Sécurité)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">
+                En code, une erreur casse la prod. En électronique, elle peut vous blesser. 
+                Il n'y a pas de <code>try/catch</code> pour le 220V. Cliquez sur les cartes pour comprendre les risques critiques.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Cards generated by JS -->
+                <div id="security-grid" class="contents"></div>
+            </div>
+        </section>
+
+        <!-- Visualization & Content Choices:
+             Section: The Tech Stack (Budget).
+             Goal: Manage the $500 budget allocation.
+             Viz: Chart.js Doughnut Chart + Dynamic List.
+             Justification: A pie chart immediately shows where the bulk of the money goes (Multimeter/Power). Interactivity allows detailed listing without cluttering the UI.
+        -->
+        <section id="tech-stack" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">🛠️</span>
+                <h2 class="text-xl font-bold text-slate-900">La Stack Technique (Budget < $500)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">
+                Analyse de l'allocation des ressources. Cliquez sur une section du graphique pour voir les recommandations matérielles spécifiques (votre "Hardware `composer.json`").
+            </p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 items-center">
+                    
+                    <!-- Chart Column -->
+                    <div class="flex flex-col items-center">
+                        <div class="chart-container">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-400 mt-4 italic text-center">Cliquez sur un segment pour voir les détails</p>
+                    </div>
+
+                    <!-- Details Column -->
+                    <div class="bg-stone-50 rounded-lg p-6 border border-stone-100 h-full flex flex-col">
+                        <h3 id="stack-title" class="text-lg font-bold text-slate-800 mb-2 border-b pb-2">Sélectionnez une catégorie</h3>
+                        <div id="stack-content" class="space-y-3 text-slate-600 flex-grow">
+                            <p>Le matériel est divisé en priorités. Contrairement au logiciel, le hardware "cheap" coûte plus cher à long terme (mauvaises mesures, frustration).</p>
+                            <p class="font-mono text-sm mt-4 text-indigo-600">-> Sélectionnez un segment à gauche.</p>
+                        </div>
+                        <div id="stack-cost" class="mt-4 pt-4 border-t border-stone-200 font-mono font-bold text-right text-lg text-slate-800">
+                            Total: $0
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization & Content Choices:
+             Section: The Roadmap.
+             Goal: Step-by-step learning path.
+             Viz: Tabbed Interface.
+             Justification: Phases are sequential. Tabs allow focusing on one sprint at a time without endless scrolling.
+        -->
+        <section id="roadmap" class="scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">📅</span>
+                <h2 class="text-xl font-bold text-slate-900">Roadmap de Déploiement</h2>
+            </div>
+            <p class="text-slate-600 mb-6">
+                Un plan progressif pour passer de "Hello World" à l'intégration continue hardware. 
+                Naviguez entre les phases pour voir les concepts clés et les projets pratiques.
+            </p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                <!-- Tabs -->
+                <div class="flex overflow-x-auto border-b border-stone-200 bg-stone-50 scrollbar-hide">
+                    <button onclick="switchPhase(0)" id="tab-0" class="tab-btn px-6 py-4 text-sm font-medium text-slate-500 hover:text-indigo-600 whitespace-nowrap transition-colors flex-1 text-center">Phase 1: Syntaxe</button>
+                    <button onclick="switchPhase(1)" id="tab-1" class="tab-btn px-6 py-4 text-sm font-medium text-slate-500 hover:text-indigo-600 whitespace-nowrap transition-colors flex-1 text-center">Phase 2: Logique</button>
+                    <button onclick="switchPhase(2)" id="tab-2" class="tab-btn px-6 py-4 text-sm font-medium text-slate-500 hover:text-indigo-600 whitespace-nowrap transition-colors flex-1 text-center">Phase 3: Microcontrôleur</button>
+                    <button onclick="switchPhase(3)" id="tab-3" class="tab-btn px-6 py-4 text-sm font-medium text-slate-500 hover:text-indigo-600 whitespace-nowrap transition-colors flex-1 text-center">Phase 4: Debugging</button>
+                </div>
+
+                <!-- Content -->
+                <div class="p-6 min-h-[300px]">
+                    <div id="phase-content">
+                        <!-- Dynamic Content Loaded Here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization & Content Choices:
+             Section: Documentation (Resources & Notion).
+             Goal: Long-term organization.
+             Viz: Simple Grid cards.
+             Justification: Clean links to external resources and a checklist for the Notion setup.
+        -->
+        <section id="docs">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">📚</span>
+                <h2 class="text-xl font-bold text-slate-900">Documentation & Ressources</h2>
+            </div>
+            <p class="text-slate-600 mb-6">
+                Les manuels de référence et votre système d'exploitation de labo (Notion).
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Mentors -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <span class="text-red-600">▶</span> Les Mentors (YouTube)
+                    </h3>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex justify-between items-center pb-2 border-b border-stone-100">
+                            <span>Deus Ex Silicium (FR)</span>
+                            <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs">Rigueur Scientifique</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-2 border-b border-stone-100">
+                            <span>Philippe Demerliac (FR)</span>
+                            <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs">Pédagogie</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-2 border-b border-stone-100">
+                            <span>EEVblog (EN)</span>
+                            <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs">La Bible</span>
+                        </li>
+                        <li class="flex justify-between items-center">
+                            <span>Louis Rossmann (EN)</span>
+                            <span class="bg-stone-100 text-stone-600 px-2 py-1 rounded text-xs">Philosophie Réparation</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Notion OS -->
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+                    <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                        <span>🧠</span> Hardware Lab OS (Notion)
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-indigo-500"></div>
+                            <div>
+                                <strong class="text-slate-800 text-sm">Inventory (Stock)</strong>
+                                <p class="text-xs text-slate-500">Columns: Nom, Valeur, Datasheet.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-amber-500"></div>
+                            <div>
+                                <strong class="text-slate-800 text-sm">Repair Log (Logs)</strong>
+                                <p class="text-xs text-slate-500">Symptôme, Hypothèse, Résultat. Vital pour la mémoire.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1 w-2 h-2 rounded-full bg-emerald-500"></div>
+                            <div>
+                                <strong class="text-slate-800 text-sm">Project Tracker (Kanban)</strong>
+                                <p class="text-xs text-slate-500">Statuts: Idée, WIP, Terminé, Fumé (Échec).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-stone-200 bg-white py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-400 text-sm">
+            <p>Généré pour votre transition vers l'Hardware. Soyez prudent.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA STORAGE ---
+
+        // Security Data
+        const securityData = [
+            {
+                title: "Isolation Galvanique",
+                icon: "⚡",
+                short: "Pourquoi le PC explose ?",
+                desc: "Votre oscilloscope a sa masse reliée à la terre. Si vous mesurez le secteur directement sans sonde différentielle, vous créez un court-circuit franc. C'est le bug critique."
+            },
+            {
+                title: "Condensateurs",
+                icon: "🔋",
+                short: "Le danger invisible",
+                desc: "Ce sont des batteries temporaires. Même débranché, une alimentation peut tuer. Apprenez à décharger un condensateur avant de toucher."
+            },
+            {
+                title: "ESD",
+                icon: "🤏",
+                short: "Silent Killer",
+                desc: "Décharge Électrostatique. Vous ne sentez rien, mais vous venez de griller une puce à 10$ juste en la touchant. Portez des bracelets ou déchargez-vous."
+            },
+            {
+                title: "Fumée Magique",
+                icon: "💨",
+                short: "Magic Smoke",
+                desc: "Une fois que la fumée sort du composant, elle ne rentre plus. Le composant est mort. C'est le seul log d'erreur irréversible."
+            }
+        ];
+
+        // Budget/Stack Data
+        const stackData = {
+            labels: ['P1: Le Déboguer', 'P2: Environnement', 'P3: Consommables', 'P4: Composants'],
+            data: [150, 140, 100, 30],
+            details: [
+                {
+                    title: "Priorité 1 : Le Déboguer (Indispensable)",
+                    content: "<strong>Multimètre True RMS :</strong> C'est votre <code>var_dump()</code>. Ne prenez pas le moins cher.<br><br><em>Recommandation :</em> Brymen BM235 ou UNI-T UT61E+.<br>+ Pointes de touche fines pour les CMS.",
+                    cost: "$100 - $150"
+                },
+                {
+                    title: "Priorité 2 : Environnement de Dev",
+                    content: "<strong>Alimentation DC :</strong> Pour injecter du courant (Wanptek 30V 10A).<br><strong>Tapis Silicone :</strong> Résiste à la chaleur.<br><strong>iFixit Kit :</strong> Indispensable pour ouvrir proprement.",
+                    cost: "~$140"
+                },
+                {
+                    title: "Priorité 3 : Outils à main",
+                    content: "<strong>Fil d'étain :</strong> 60/40 avec flux (0.8mm).<br><strong>Flux :</strong> Seringue ou stylo (Secret de la soudure).<br><strong>Tresse à dessouder :</strong> Le <code>git revert</code>.<br><strong>Pince coupante :</strong> Knipex ou Hakko.",
+                    cost: "~$100"
+                },
+                {
+                    title: "Priorité 4 : Librairie Standard",
+                    content: "<strong>Kit de démarrage :</strong> Résistances, LEDs, Condensateurs, Transistors (BJT/MOSFET), Diodes.<br>Pour prototyper vos premiers circuits.",
+                    cost: "~$30"
+                }
+            ]
+        };
+
+        // Roadmap Data
+        const roadmapData = [
+            {
+                title: "Phase 1 : Syntaxe & Variables",
+                duration: "4 - 6 semaines",
+                goal: "Comprendre le flux du courant comme le flux de données.",
+                concepts: ["Loi d'Ohm (V = I * R)", "Série vs Parallèle (Scope)", "Courant vs Tension", "Utilisation Multimètre"],
+                projects: [
+                    "<strong>Hello World Hardware :</strong> Allumer une LED (Calcul résistance).",
+                    "<strong>Diviseur de Tension :</strong> 9V -> 5V.",
+                    "<strong>Réparation lvl 0 :</strong> Diagnostic câble cassé (Continuité)."
+                ]
+            },
+            {
+                title: "Phase 2 : Fonctions & Logique",
+                duration: "6 - 8 semaines",
+                goal: "Manipuler le courant pour le travail utile.",
+                concepts: ["Condensateurs (Cache)", "Diodes (Conditions if)", "Transistors (Switch/Binary)", "Lecture de Schémas (UML)"],
+                projects: [
+                    "<strong>Circuit Bistable :</strong> Flip-Flop à transistors (La base de la RAM).",
+                    "<strong>Interrupteur Tactile :</strong> MOSFET + touch control."
+                ]
+            },
+            {
+                title: "Phase 3 : Le Microcontrôleur",
+                duration: "8 semaines +",
+                goal: "Intégrer du code (C++) pour contrôler le matériel.",
+                concepts: ["Arduino/ESP32", "PWM (Analog sim)", "GPIO (Inputs/Outputs)", "Protocoles (I2C, SPI = API)"],
+                projects: [
+                    "<strong>Thermostat Intelligent :</strong> Capteur + LCD.",
+                    "<strong>Contrôleur de Ventilateur :</strong> Asservissement température."
+                ]
+            },
+            {
+                title: "Phase 4 : Debugging & Repair",
+                duration: "Continu",
+                goal: "Appliquer la théorie en Production.",
+                concepts: ["Inspection Visuelle (Logs)", "Suivi Alimentation (Trace)", "Recherche Court-Circuit"],
+                projects: [
+                    "Jouets électroniques (Fils)",
+                    "Manettes Console (Joysticks)",
+                    "Alimentations (Condensateurs HS)"
+                ]
+            }
+        ];
+
+        // --- DOM ELEMENTS & STATE ---
+        let budgetChartInstance = null;
+
+        // --- FUNCTIONS ---
+
+        // 1. Initialize Security Grid
+        function initSecurityGrid() {
+            const grid = document.getElementById('security-grid');
+            securityData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white p-5 rounded-lg border border-stone-200 shadow-sm cursor-pointer card-hover transition-all duration-200 relative overflow-hidden group";
+                card.onclick = () => toggleSecurityCard(card);
+                
+                card.innerHTML = `
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="text-2xl bg-amber-50 rounded-full w-10 h-10 flex items-center justify-center">${item.icon}</div>
+                        <h3 class="font-bold text-slate-800">${item.title}</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 font-medium">${item.short}</p>
+                    <div class="details hidden mt-3 pt-3 border-t border-stone-100 text-sm text-slate-600 leading-relaxed bg-stone-50 p-2 rounded">
+                        ${item.desc}
+                    </div>
+                    <div class="absolute bottom-2 right-2 text-stone-300 text-xs group-hover:text-amber-500 transition-colors">▼ Détails</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleSecurityCard(card) {
+            const details = card.querySelector('.details');
+            if (details.classList.contains('hidden')) {
+                details.classList.remove('hidden');
+                details.classList.add('block');
+            } else {
+                details.classList.add('hidden');
+                details.classList.remove('block');
+            }
+        }
+
+        // 2. Initialize Budget Chart
+        function initBudgetChart() {
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            
+            budgetChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: stackData.labels,
+                    datasets: [{
+                        data: stackData.data,
+                        backgroundColor: [
+                            '#4f46e5', // Indigo 600 (P1)
+                            '#0ea5e9', // Sky 500 (P2)
+                            '#10b981', // Emerald 500 (P3)
+                            '#f59e0b', // Amber 500 (P4)
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` $${context.raw}`;
+                                }
+                            },
+                            backgroundColor: '#1e293b',
+                            padding: 12
+                        }
+                    },
+                    onClick: (evt, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            updateStackDetails(index);
+                        }
+                    }
+                }
+            });
+
+            // Init with first item
+            updateStackDetails(0);
+        }
+
+        function updateStackDetails(index) {
+            const item = stackData.details[index];
+            const titleEl = document.getElementById('stack-title');
+            const contentEl = document.getElementById('stack-content');
+            const costEl = document.getElementById('stack-cost');
+            
+            // Subtle animation
+            contentEl.style.opacity = '0.5';
+            
+            setTimeout(() => {
+                titleEl.textContent = item.title;
+                contentEl.innerHTML = item.content;
+                costEl.textContent = `Coût Est.: ${item.cost}`;
+                contentEl.style.opacity = '1';
+            }, 150);
+        }
+
+        // 3. Initialize Roadmap Tabs
+        function switchPhase(index) {
+            // Update Tab Styles
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.add('tab-active', 'border-indigo-500', 'text-indigo-600');
+                    btn.classList.remove('border-transparent', 'text-slate-500');
+                } else {
+                    btn.classList.remove('tab-active', 'border-indigo-500', 'text-indigo-600');
+                    btn.classList.add('border-transparent', 'text-slate-500');
+                }
+            });
+
+            // Update Content
+            const data = roadmapData[index];
+            const contentContainer = document.getElementById('phase-content');
+            
+            contentContainer.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-fade-in">
+                    <div>
+                        <div class="flex justify-between items-baseline mb-4">
+                            <h3 class="text-xl font-bold text-slate-800">${data.title}</h3>
+                            <span class="text-xs font-mono bg-indigo-100 text-indigo-700 px-2 py-1 rounded">${data.duration}</span>
+                        </div>
+                        <p class="text-slate-600 italic mb-6 border-l-4 border-indigo-200 pl-4 py-1">"${data.goal}"</p>
+                        
+                        <h4 class="font-bold text-sm text-slate-500 uppercase tracking-wider mb-3">Concepts Clés</h4>
+                        <ul class="space-y-2">
+                            ${data.concepts.map(c => `<li class="flex items-center gap-2 text-slate-700"><span class="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-slate-800 rounded-lg p-5 text-slate-200 font-mono text-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-2 opacity-20 text-4xl">⌨️</div>
+                        <h4 class="text-emerald-400 font-bold mb-4 border-b border-slate-700 pb-2">Projets Pratiques</h4>
+                        <ul class="space-y-4">
+                             ${data.projects.map((p, i) => `
+                                <li class="flex gap-3">
+                                    <span class="text-slate-500 select-none">${i+1}.</span>
+                                    <span>${p}</span>
+                                </li>
+                             `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initSecurityGrid();
+            initBudgetChart();
+            switchPhase(0); // Load Phase 1 by default
+        });
+
+    </script>
+</body>
+</html>
